@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise 💖</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff7eb3, #ff758c);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    perspective:1000px; /* for 3D flip */
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+    background: rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:25px;
+    backdrop-filter: blur(10px);
+    box-shadow:0 15px 50px rgba(0,0,0,0.25);
+    text-align:center;
+    position:relative;
+    transform-style: preserve-3d;
+}
+
+h1,h3{
+    margin:15px 0;
+    color:#fff;
+    text-shadow:1px 1px 6px #ff2f68;
+}
+
+h1{ font-size:1.8em; min-height:2em; }
+h3{
+    font-size:1.5em;
+    display:block;
+    opacity:0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+    backface-visibility:hidden;
+}
+
+h3.show{
+    opacity:1;
+    transform: translateY(0);
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:15px;
+}
+
+button{
+    flex:1;
+    padding:12px 0;
+    font-size:1.2em;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+}
+
+#yes{ background:#ff2f68; color:white; }
+#no{ background:white; color:#ff2f68; }
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    font-size:24px;
+    color:red;
+    animation:floatUp 3s linear forwards;
+}
+@keyframes floatUp{
+    0%{ transform:translateY(0); opacity:1;}
+    100%{ transform:translateY(-250px) rotate(360deg); opacity:0;}
+}
+
+/* Step3 flip effect */
+.flip{
+    transform: rotateX(-90deg) scale(0.8);
+    opacity:0;
+    transition: transform 1s ease-out, opacity 1s ease-out;
+}
+
+.flip.show{
+    transform: rotateX(0deg) scale(1);
+    opacity:1;
+}
+
+/* Center heart */
+#centerHeart{
+    position:absolute;
+    font-size:50px;
+    color:red;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%) scale(0) rotate(0deg);
+    opacity:0;
+    transition: transform 3s ease, opacity 3s ease;
+}
+img#finalImg{
+    width:80%;
+    max-width:250px;
+    border-radius:15px;
+    margin-top:15px;
+    opacity:0;
+    transition: opacity 1s ease;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+    <h1 id="text"></h1>
+
+    <div class="buttons">
+        <button id="yes">ဟုတ်ကဲ့ 🙆</button>
+        <button id="no">မဟုတ်ကဲ့ 😤</button>
+    </div>
+
+    <h3 id="step1Text"></h3>
+    <h3 id="step2Text"></h3>
+    <h3 id="step3Text" class="flip"></h3>
+    <div id="imgContainer"></div>
+</div>
+
+<div id="centerHeart">❤️</div>
+
+<script>
+// ===== Typewriter first question =====
+const message = "မောင့်ရဲ့အသဲလေးဖြစ်ပေးနိုင်မလား👉👈🥺";
+const textEl = document.getElementById("text");
+let index=0;
+function typeWriter(){
+    if(index<message.length){
+        textEl.innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter,90);
+    }
+}
+typeWriter();
+
+// ===== Hearts =====
+function createHeart(container){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerText="❤️";
+    heart.style.left=Math.random()*container.offsetWidth+"px";
+    heart.style.top="0px";
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+    container.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+}
+
+// ===== Buttons =====
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const container = document.getElementById("container");
+const step1Text = document.getElementById("step1Text");
+const step2Text = document.getElementById("step2Text");
+const step3Text = document.getElementById("step3Text");
+const imgContainer = document.getElementById("imgContainer");
+noBtn.addEventListener("click",()=>{
+    container.animate([
+        { transform:'translateX(0px)' },
+        { transform:'translateX(-10px)' },
+        { transform:'translateX(10px)' },
+        { transform:'translateX(-10px)' },
+        { transform:'translateX(10px)' },
+        { transform:'translateX(0px)' }
+    ],{duration:500, iterations:1});
+    alert("မမနော် စိတ်ကောက်မှာနော်🥺 အဖြေမှန်မှ မဟုတ်တာကို😭");
+});
+
+yesBtn.addEventListener("click",()=>{
+    yesBtn.style.display="none";
+    noBtn.style.display="none";
+    textEl.style.display="none";
+
+    // ===== Step1 =====
+    const msg1="😝ရေးးးးးးးးးးး😝\nဒါမှမောင့်မမကွ😛";
+    let i=0;
+    step1Text.innerHTML="";
+    step1Text.classList.add('show');
+    const type1=setInterval(()=>{
+        if(i<msg1.length){
+            step1Text.innerHTML += msg1.charAt(i);
+            i++;
+        } else {
+            clearInterval(type1);
+            setTimeout(()=>{
+                step1Text.classList.remove('show');
+
+                // ===== Step2 =====
+                const msg2="အများကြီးချစ်တယ်မမ😘🙆";
+                let j=0;
+                step2Text.innerHTML="";
+                step2Text.classList.add('show');
+                const img=document.createElement("img");
+                img.id="finalImg";
+                img.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvgR2Yy1vpeXr5qV8s_BSIS1ls5QjEDe-9eP6AKdI_5Q&s=10";
+                imgContainer.appendChild(img);
+
+                const type2=setInterval(()=>{
+                    if(j<msg2.length){
+                        step2Text.innerHTML += msg2.charAt(j);
+                        j++;
+                    } else {
+                        clearInterval(type2);
+                        setTimeout(()=>img.style.opacity=1,100);
+
+                        setTimeout(()=>{
+                            step2Text.classList.remove('show');
+                            img.style.opacity=0;
+
+                            // ===== Step3 =====
+                            const msg3="အူးးးးမွ😘🙆";
+                            let k=0;
+                            step3Text.innerHTML="";
+                            step3Text.classList.remove('show');
+                            const heartInterval=setInterval(()=>createHeart(container),200);
+
+                            const type3=setInterval(()=>{
+                                if(k<msg3.length){
+                                    step3Text.innerHTML += msg3.charAt(k);
+                                    k++;
+                                } else {
+                                    clearInterval(type3);
+                                    setTimeout(()=>{
+                                        clearInterval(heartInterval);
+
+                                        // show Step3 with flip + smooth
+                                        step3Text.classList.add('show');
+
+                                        // center heart animation
+                                        centerHeart.style.opacity=1;
+                                        centerHeart.style.transform="translate(-50%,-50%) scale(15) rotate(360deg)";
+                                    },500);
+
+                                }
+                            },90);
+
+                        },1500); // delay after step2
+                    }
+                },90);
+
+            },1500); // delay after step1
+        }
+    },90);
+
+});
+</script>
+
+</body>
+</html>
+const centerHeart = document.getElementById("centerHeart");
